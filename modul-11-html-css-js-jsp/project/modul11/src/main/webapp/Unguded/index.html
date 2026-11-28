@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Eksperimen Model</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hasil Eksperimen Model</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Perbandingan Model Klasifikasi</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2" scope="col">Model</th>
+            <th colspan="3" scope="colgroup">Metrik Evaluasi (%)</th>
+          </tr>
+          <tr>
+            <th scope="col">Akurasi</th>
+            <th scope="col">Presisi</th>
+            <th scope="col">Recall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Logistic Regression</td>
+            <td>82</td>
+            <td>80</td>
+            <td>78</td>
+          </tr>
+          <tr>
+            <td>Decision Tree</td>
+            <td>85</td>
+            <td>83</td>
+            <td>84</td>
+          </tr>
+          <tr id="baris-terbaik">
+            <td>Random Forest</td>
+            <td>91</td>
+            <td>90</td>
+            <td>89</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>Kesimpulan</h3>
+      <ul>
+        <li>
+          Random Forest adalah model
+          <span class="kata-terbaik">terbaik</span> dengan akurasi 91%.
+        </li>
+        <li>Logistic Regression memiliki recall terendah, yaitu 78%.</li>
+      </ul>
+
+      <p id="hasil-rata-rata"></p>
+      <p id="hasil-model-terbaik"></p>
+
+      <p>
+        Dokumentasi:
+        <a href="https://scikit-learn.org" target="_blank" rel="noopener noreferrer">
+          scikit-learn
+        </a>
+      </p>
+    </section>
+
+    <section class="kotak-form">
+      <form action="#" method="post">
+        <h3>Cari Model</h3>
+
+        <div class="grup-isian">
+          <label for="nama-model">Nama Model</label>
+          <input
+            type="text"
+            id="nama-model"
+            name="nama_model"
+            placeholder="Contoh: Random Forest"
+          >
+        </div>
+
+        <fieldset class="grup-isian">
+          <legend>Metrik</legend>
+
+          <input type="radio" id="metrik-akurasi" name="metrik" value="akurasi" required>
+          <label for="metrik-akurasi">Akurasi</label>
+
+          <input type="radio" id="metrik-presisi" name="metrik" value="presisi">
+          <label for="metrik-presisi">Presisi</label>
+
+          <input type="radio" id="metrik-recall" name="metrik" value="recall">
+          <label for="metrik-recall">Recall</label>
+        </fieldset>
+
+        <div class="grup-isian">
+          <label for="jenis-data">Jenis Data</label>
+          <select id="jenis-data" name="jenis_data">
+            <option value="training">Training</option>
+            <option value="validasi">Validasi</option>
+            <option value="testing" selected>Testing</option>
+          </select>
+        </div>
+
+        <button type="reset">Reset</button>
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const akurasi = [82, 85, 91];
+
+    function hitungRataRata(data) {
+      let total = 0;
+
+      for (let i = 0; i < data.length; i++) {
+        total += data[i];
+      }
+
+      return total / data.length;
+    }
+
+    const modelTerbaik = {
+      nama: "Random Forest",
+      akurasi: 91
+    };
+
+    const rataRata = hitungRataRata(akurasi);
+
+    document.getElementById("hasil-rata-rata").textContent =
+      "Rata-rata akurasi: " + rataRata.toFixed(2) + "%";
+    document.getElementById("hasil-model-terbaik").textContent =
+      "Model terbaik: " + modelTerbaik.nama;
+
+    console.log("Rata-rata akurasi:", rataRata);
+    console.log("Model terbaik:", modelTerbaik.nama);
+  </script>
+</body>
+</html>
